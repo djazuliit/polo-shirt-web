@@ -1,0 +1,806 @@
+<!-- by Djazuli Dev -->
+<html lang="en" style="scroll-behavior: smooth;"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DJZ LUXORA — The Sovereign Polo</title>
+<meta name="description" content="The Sovereign Polo by DJZ LUXORA. Tailored from shadow. A heritage black-on-black polo in raised Italian piqué.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+   DJZ LUXORA — The Sovereign Polo
+   Dark heritage couture · scroll-driven film
+   ============================================================ */
+
+:root{
+  --bg:        #070708;
+  --bg-2:      #0c0c0e;
+  --ink:       #ECE7DD;
+  --ink-soft:  rgba(236,231,221,.62);
+  --ink-faint: rgba(236,231,221,.34);
+  --gold:      #C2A878;
+  --gold-soft: rgba(194,168,120,.55);
+  --line:      rgba(236,231,221,.13);
+  --line-2:    rgba(236,231,221,.07);
+
+  --serif: "Cormorant Garamond", "Times New Roman", serif;
+  --sans:  "Inter", system-ui, -apple-system, sans-serif;
+
+  --ease: cubic-bezier(.22,.61,.36,1);
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-weight:300;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+.display{ font-family:var(--serif); font-weight:500; letter-spacing:.005em; }
+img{ display:block; max-width:100%; }
+::selection{ background:var(--gold); color:#000; }
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar{ width:9px; }
+::-webkit-scrollbar-track{ background:#000; }
+::-webkit-scrollbar-thumb{ background:#26262a; border-radius:9px; }
+::-webkit-scrollbar-thumb:hover{ background:var(--gold); }
+
+/* ============================================================
+   LOADER
+   ============================================================ */
+#loader{
+  position:fixed; inset:0; z-index:1000;
+  background:radial-gradient(120% 100% at 50% 40%, #121214 0%, #060607 60%, #000 100%);
+  display:grid; place-items:center;
+  transition:opacity 1s var(--ease), visibility 1s var(--ease);
+}
+#loader.is-done{ opacity:0; visibility:hidden; }
+.loader__inner{ width:min(78vw,360px); text-align:center; }
+.loader__mark{
+  font-family:var(--serif); font-size:54px; font-weight:600;
+  color:var(--gold); line-height:1;
+  border:1px solid var(--gold-soft); width:84px; height:84px;
+  display:grid; place-items:center; margin:0 auto 26px; border-radius:50%;
+  box-shadow:0 0 60px rgba(194,168,120,.18);
+}
+.loader__name{
+  font-size:13px; letter-spacing:.62em; text-indent:.62em;
+  color:var(--ink); margin-bottom:34px; font-weight:400;
+}
+.loader__bar{
+  height:1px; width:100%; background:var(--line); overflow:hidden;
+}
+.loader__bar span{
+  display:block; height:100%; width:0%;
+  background:linear-gradient(90deg, var(--gold-soft), var(--gold));
+  transition:width .25s linear;
+}
+.loader__pct{
+  margin-top:16px; font-size:12px; letter-spacing:.3em; color:var(--ink-soft);
+}
+.loader__pct i{ font-style:normal; color:var(--ink-faint); }
+.loader__cap{
+  margin-top:8px; font-size:10.5px; letter-spacing:.34em; text-transform:uppercase;
+  color:var(--ink-faint);
+}
+
+/* ============================================================
+   TOP BAR
+   ============================================================ */
+.topbar{
+  position:fixed; top:0; left:0; right:0; z-index:90;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:24px clamp(20px,4vw,52px);
+  mix-blend-mode:difference;
+  opacity:0; transform:translateY(-12px);
+  transition:opacity 1s var(--ease) .2s, transform 1s var(--ease) .2s;
+}
+.topbar.is-in{ opacity:1; transform:none; }
+.topbar__brand{
+  font-family:var(--serif); font-weight:600; font-size:22px;
+  letter-spacing:.34em; text-indent:.34em; color:#fff; text-decoration:none;
+}
+.topbar__nav{ display:flex; align-items:center; gap:clamp(16px,2.4vw,40px); }
+.topbar__nav a{
+  color:#fff; text-decoration:none; font-size:11px;
+  letter-spacing:.22em; text-transform:uppercase; font-weight:400;
+  opacity:.82; transition:opacity .3s;
+}
+.topbar__nav a:hover{ opacity:1; }
+.topbar__cta{
+  border:1px solid rgba(255,255,255,.5); border-radius:40px;
+  padding:9px 18px; opacity:1 !important;
+}
+
+/* ============================================================
+   SCROLL FILM
+   ============================================================ */
+#sequence{
+  position:relative;
+  height:820vh;            /* scroll length that drives the 388 frames */
+  background:#000;
+}
+.sticky{
+  position:sticky; top:0;
+  height:100vh; width:100%;
+  overflow:hidden;
+}
+#frames{
+  position:absolute; inset:0;
+  width:100%; height:100%;
+  display:block;
+}
+
+/* cinematic layers over the canvas */
+.layer{ position:absolute; inset:0; pointer-events:none; z-index:3; }
+.vignette{
+  background:
+    radial-gradient(130% 110% at 50% 42%, transparent 38%, rgba(0,0,0,.55) 100%),
+    linear-gradient(to bottom, rgba(0,0,0,.45) 0%, transparent 22%, transparent 72%, rgba(0,0,0,.78) 100%);
+}
+.grain{
+  z-index:4; opacity:.05; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Overlay text chapters ---------- */
+.overlay{ position:absolute; inset:0; z-index:5; pointer-events:none; }
+.panel{
+  position:absolute;
+  top:50%; left:50%;
+  width:min(92vw,1240px);
+  transform:translate(-50%,-50%);
+  will-change:transform,opacity;
+  opacity:0;
+}
+.panel > *{ will-change:transform,opacity; display:block; }
+
+/* alignment variants */
+.panel[data-align="center"]{ text-align:center; }
+.panel[data-align="center"] .panel__body{ margin-left:auto; margin-right:auto; }
+.panel[data-align="left"]{ text-align:left; }
+.panel[data-align="right"]{ text-align:right; }
+.panel[data-align="right"] .panel__body{ margin-left:auto; }
+
+.panel__index{
+  font-size:clamp(40px,5.4vw,78px);
+  line-height:.8; color:transparent;
+  -webkit-text-stroke:1px var(--gold-soft);
+  opacity:.7; margin-bottom:8px;
+}
+.panel__kicker{
+  font-size:11px; letter-spacing:.42em; text-transform:uppercase;
+  color:var(--gold); margin-bottom:22px; font-weight:500;
+}
+.panel__title{
+  font-size:clamp(32px,5vw,68px);
+  line-height:1; letter-spacing:-.01em;
+  color:#fff;
+  text-shadow:0 6px 60px rgba(0,0,0,.7);
+}
+.panel__title em{ font-style:italic; color:var(--gold); }
+.panel__sub{
+  margin-top:20px; font-size:clamp(14px,1.6vw,19px);
+  letter-spacing:.34em; text-transform:uppercase; color:var(--ink-soft); font-weight:300;
+}
+.panel__body{
+  margin-top:26px; max-width:38ch;
+  font-size:clamp(15px,1.35vw,18px); line-height:1.7;
+  color:var(--ink-soft); font-weight:300;
+}
+
+/* hero specifics — centered, compact */
+.panel--hero{
+  width:min(92vw,720px);
+  text-align:center;
+}
+.panel--hero .panel__kicker{ margin-bottom:16px; }
+.panel--hero .panel__title{ font-size:clamp(30px,4.8vw,64px); line-height:1; }
+.panel--hero .panel__sub{ margin-top:14px; font-size:clamp(11px,1.1vw,14px); }
+
+/* crest chapter — anchored to the bottom of the screen */
+.panel--bottom{
+  top:auto;
+  bottom:clamp(54px,8vh,104px);
+  transform:translateX(-50%);
+}
+
+.scrollcue{
+  margin-top:34px; display:inline-flex; flex-direction:column; align-items:center; gap:14px;
+  font-size:10px; letter-spacing:.36em; text-transform:uppercase; color:var(--ink-faint);
+}
+.scrollcue i{
+  width:1px; height:54px; position:relative; overflow:hidden;
+  background:var(--line);
+}
+.scrollcue i::after{
+  content:""; position:absolute; left:0; top:-50%;
+  width:1px; height:50%; background:var(--gold);
+  animation:cue 2.1s var(--ease) infinite;
+}
+@keyframes cue{ 0%{ transform:translateY(-100%); } 60%,100%{ transform:translateY(300%);} }
+
+/* ---------- HUD ---------- */
+.hud{ position:absolute; inset:0; z-index:6; pointer-events:none; }
+.hud__label{
+  position:absolute; bottom:26px;
+  font-size:10px; letter-spacing:.3em; text-transform:uppercase; color:var(--ink-faint);
+}
+.hud__label--l{ left:clamp(20px,4vw,52px); }
+.hud__label--r{ right:clamp(20px,4vw,52px); }
+.hud__label--r b{ color:var(--ink); font-weight:500; }
+.hud__progress{
+  position:absolute; left:50%; bottom:28px; transform:translateX(-50%);
+  width:min(40vw,260px); height:1px; background:var(--line);
+}
+.hud__progress span{
+  display:block; height:100%; width:0%;
+  background:linear-gradient(90deg,var(--gold-soft),var(--gold));
+}
+
+/* ============================================================
+   OUTRO / PRODUCT
+   ============================================================ */
+#outro{
+  position:relative; z-index:10;
+  background:
+    radial-gradient(120% 80% at 50% 0%, #131316 0%, var(--bg) 46%),
+    var(--bg);
+  padding:clamp(90px,12vw,180px) clamp(20px,5vw,80px) 0;
+}
+.eyebrow{
+  display:block; font-size:11px; letter-spacing:.42em; text-transform:uppercase;
+  color:var(--gold); margin-bottom:30px;
+}
+.outro__intro{ max-width:1100px; margin:0 auto; }
+.outro__head{
+  font-size:clamp(30px,5vw,72px); line-height:1.08; letter-spacing:-.01em; color:#fff;
+}
+.outro__head em{ font-style:italic; color:var(--gold); }
+
+/* gallery */
+.gallery{
+  display:grid; grid-template-columns:repeat(2,1fr); gap:clamp(12px,1.6vw,22px);
+  max-width:1240px; margin:clamp(64px,9vw,130px) auto 0;
+}
+.gallery__item{ position:relative; overflow:hidden; background:var(--bg-2); }
+.gallery__item[data-span="wide"]{ grid-column:1 / -1; }
+.gallery__item img{
+  width:100%; height:100%; object-fit:cover;
+  filter:grayscale(.15) contrast(1.04);
+  transition:transform 1.2s var(--ease), filter 1.2s var(--ease);
+}
+.gallery__item[data-span="wide"] img{ aspect-ratio:16/7; }
+.gallery__item:not([data-span]) img{ aspect-ratio:4/5; }
+.gallery__item:hover img{ transform:scale(1.045); filter:grayscale(0) contrast(1.08); }
+.gallery__item figcaption{
+  position:absolute; left:18px; bottom:16px;
+  font-size:10px; letter-spacing:.28em; text-transform:uppercase; color:var(--ink-soft);
+  text-shadow:0 2px 12px #000;
+}
+
+/* specs */
+.specs{
+  max-width:1240px; margin:clamp(70px,10vw,140px) auto 0;
+  display:grid; grid-template-columns:repeat(3,1fr);
+  border-top:1px solid var(--line);
+}
+.spec{
+  padding:34px 8px 30px; border-bottom:1px solid var(--line);
+}
+.spec:not(:nth-child(3n)){ border-right:1px solid var(--line-2); }
+.spec__k{
+  display:block; font-size:10px; letter-spacing:.34em; text-transform:uppercase;
+  color:var(--gold-soft); margin-bottom:14px;
+}
+.spec__v{
+  display:block; font-family:var(--serif); font-size:clamp(18px,1.7vw,23px);
+  line-height:1.4; color:var(--ink);
+}
+
+/* reserve */
+.reserve{
+  max-width:1240px; margin:clamp(80px,11vw,150px) auto 0;
+  display:grid; grid-template-columns:.7fr 1.3fr; gap:clamp(30px,5vw,70px);
+  align-items:center;
+  padding:clamp(36px,5vw,64px);
+  border:1px solid var(--line);
+  background:linear-gradient(160deg, rgba(255,255,255,.025), transparent 60%);
+}
+.reserve__price{
+  font-family:var(--serif); font-size:clamp(46px,6vw,92px); color:#fff; line-height:.9;
+}
+.reserve__body h3{ font-size:clamp(26px,3vw,40px); color:#fff; margin-bottom:14px; }
+.reserve__body p{ color:var(--ink-soft); max-width:46ch; line-height:1.7; font-size:15px; }
+.reserve__sizes{ display:flex; flex-wrap:wrap; gap:10px; margin:28px 0 26px; }
+.size{
+  min-width:50px; padding:11px 4px; background:transparent;
+  border:1px solid var(--line); color:var(--ink-soft);
+  font-family:var(--sans); font-size:12px; letter-spacing:.12em; cursor:pointer;
+  transition:.28s var(--ease);
+}
+.size:hover{ border-color:var(--ink-faint); color:var(--ink); }
+.size.is-active{ background:var(--ink); border-color:var(--ink); color:#000; }
+.btn-reserve{
+  appearance:none; border:none; cursor:pointer;
+  background:var(--gold); color:#0a0a0a;
+  font-family:var(--sans); font-weight:500; font-size:12.5px;
+  letter-spacing:.2em; text-transform:uppercase;
+  padding:17px 30px; border-radius:44px;
+  transition:.32s var(--ease);
+}
+.btn-reserve:hover{ background:#fff; transform:translateY(-2px); box-shadow:0 14px 40px rgba(0,0,0,.5); }
+.btn-reserve.is-done{ background:transparent; color:var(--gold); border:1px solid var(--gold-soft); }
+
+/* footer */
+.foot{
+  max-width:1240px; margin:clamp(90px,12vw,170px) auto 0;
+  padding:clamp(50px,6vw,80px) 0 46px;
+  border-top:1px solid var(--line);
+}
+.foot__brand{
+  font-size:clamp(64px,15vw,200px); line-height:.8; color:#fff;
+  letter-spacing:.04em; opacity:.94; margin-bottom:60px;
+}
+.foot__cols{
+  display:grid; grid-template-columns:repeat(3,1fr); gap:30px; max-width:680px;
+}
+.foot__cols > div{ display:flex; flex-direction:column; gap:13px; }
+.foot__cols span{
+  font-size:10px; letter-spacing:.3em; text-transform:uppercase; color:var(--gold-soft);
+  margin-bottom:6px;
+}
+.foot__cols a{
+  color:var(--ink-soft); text-decoration:none; font-size:13px; transition:color .3s;
+}
+.foot__cols a:hover{ color:var(--ink); }
+.foot__base{
+  display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+  margin-top:64px; padding-top:26px; border-top:1px solid var(--line-2);
+  font-size:11px; letter-spacing:.16em; color:var(--ink-faint); text-transform:uppercase;
+}
+
+/* reveal on scroll */
+.reveal{ opacity:0; transform:translateY(40px); transition:opacity 1.1s var(--ease), transform 1.1s var(--ease); }
+.reveal.is-in{ opacity:1; transform:none; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:760px){
+  #sequence{ height:700vh; }
+  .panel{ width:88vw; }
+  .panel[data-align="right"]{ text-align:left; }
+  .panel[data-align="right"] .panel__body{ margin-left:0; }
+  .panel__body{ max-width:34ch; }
+  .topbar__nav a:not(.topbar__cta){ display:none; }
+  .gallery{ grid-template-columns:1fr; }
+  .specs{ grid-template-columns:1fr 1fr; }
+  .spec:not(:nth-child(3n)){ border-right:none; }
+  .spec:nth-child(odd){ border-right:1px solid var(--line-2); }
+  .reserve{ grid-template-columns:1fr; }
+  .hud__label--l{ display:none; }
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{ scroll-behavior:auto; }
+  .scrollcue i::after{ animation:none; }
+}
+
+</style>
+</head>
+<body style="">
+
+  <!-- ░░ LOADER ░░ -->
+  <div id="loader" aria-hidden="true" class="is-done">
+    <div class="loader__inner">
+      <div class="loader__mark">R</div>
+      <div class="loader__name">DJZ LUXORA</div>
+      <div class="loader__bar"><span id="loaderFill" style="width: 100%;"></span></div>
+      <div class="loader__pct"><span id="loaderPct">100</span><i>%</i></div>
+      <div class="loader__cap">Preparing the reveal</div>
+    </div>
+  </div>
+
+  <!-- ░░ TOP BAR ░░ -->
+  <header class="topbar is-in" id="topbar">
+    <a class="topbar__brand" href="#">DJZ LUXORA</a>
+    <nav class="topbar__nav">
+      <a href="#sequence">The Film</a>
+      <a href="#outro">The Polo</a>
+      <a href="#reserve" class="topbar__cta">Reserve</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ░░ SCROLL-DRIVEN FILM ░░ -->
+    <section id="sequence">
+      <div class="sticky">
+        <canvas id="frames" width="2560" height="997"></canvas>
+        <div class="layer vignette"></div>
+        <div class="layer grain"></div>
+
+        <!-- parallax text chapters -->
+        <div class="overlay">
+
+          <!-- 00 — HERO -->
+          <article class="panel panel--hero" data-start="0.00" data-end="0.085" data-align="center" style="visibility: visible; opacity: 1;">
+            <span class="panel__kicker" data-depth="20" style="transform: translate3d(0px, 10px, 0px);">Est. 1908 · DJZ LUXORA</span>
+            <h1 class="panel__title display" data-depth="0" style="transform: translate3d(0px, 0px, 0px);">The Sovereign Polo</h1>
+            <span class="panel__sub" data-depth="-26" style="transform: translate3d(0px, -13px, 0px);">Website by Djazuli Dev</span>
+            <div class="scrollcue" data-depth="-40" style="transform: translate3d(0px, -20px, 0px);">
+              <span>Scroll to reveal</span>
+              <i></i>
+            </div>
+          </article>
+
+          <!-- 01 — SILHOUETTE -->
+          <article class="panel" data-start="0.115" data-end="0.255" data-align="left" style="opacity: 0; visibility: hidden;">
+            <span class="panel__index display" data-depth="56">01</span>
+            <span class="panel__kicker" data-depth="30">The Silhouette</span>
+            <h2 class="panel__title display" data-depth="0">Born of<br>darkness</h2>
+            <p class="panel__body" data-depth="-26">A single pour of midnight cotton. The Sovereign emerges fully formed — no seam declared, no logo shouted. Presence, long before pattern.</p>
+          </article>
+
+          <!-- 02 — ARCHITECTURE -->
+          <article class="panel" data-start="0.305" data-end="0.455" data-align="right" style="opacity: 0; visibility: hidden;">
+            <span class="panel__index display" data-depth="56">02</span>
+            <span class="panel__kicker" data-depth="30">The Architecture</span>
+            <h2 class="panel__title display" data-depth="0">Deconstructed<br>by design</h2>
+            <p class="panel__body" data-depth="-26">Forty-one panels of long-staple piqué, engineered to fall true on the body. We took it apart so that you will never have to wonder how it holds together.</p>
+          </article>
+
+          <!-- 03 — THE HAND -->
+          <article class="panel" data-start="0.500" data-end="0.640" data-align="left" style="opacity: 0; visibility: hidden;">
+            <span class="panel__index display" data-depth="56">03</span>
+            <span class="panel__kicker" data-depth="30">The Hand</span>
+            <h2 class="panel__title display" data-depth="0">Twin-tipped,<br>tonal</h2>
+            <p class="panel__body" data-depth="-26">A structured three-button placket. A collar tipped in a single whisper of silver. Mother-of-pearl buttons, hand-set — every edge finished in matte black thread.</p>
+          </article>
+
+          <!-- 04 — THE WEAVE -->
+          <article class="panel" data-start="0.665" data-end="0.795" data-align="right" style="opacity: 0; visibility: hidden;">
+            <span class="panel__index display" data-depth="56">04</span>
+            <span class="panel__kicker" data-depth="30">The Weave</span>
+            <h2 class="panel__title display" data-depth="0">Read it<br>by touch</h2>
+            <p class="panel__body" data-depth="-26">Raised piqué, woven from a 240-gram Italian yarn. Matte where the world expects shine. The detail is felt in the hand before it is ever seen by the eye.</p>
+          </article>
+
+          <!-- 05 — THE MARK -->
+          <article class="panel panel--bottom" data-start="0.825" data-end="0.965" data-align="center" style="opacity: 0; visibility: hidden;">
+            <span class="panel__index display" data-depth="56">05</span>
+            <span class="panel__kicker" data-depth="30">The Mark</span>
+            <h2 class="panel__title display" data-depth="0">The Crown Crest</h2>
+            <p class="panel__body" data-depth="-26">Embossed, never printed. Black upon black. A century of making, pressed quietly into the chest — a signature you find only when you look closely.</p>
+          </article>
+
+        </div>
+
+        <!-- HUD -->
+        <div class="hud">
+          <span class="hud__label hud__label--l">DJZ LUXORA · The Sovereign Polo</span>
+          <span class="hud__label hud__label--r"><b id="hudChapter">00</b> / 05</span>
+          <div class="hud__progress"><span id="hudFill" style="width: 0%;"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ░░ OUTRO / PRODUCT ░░ -->
+    <section id="outro">
+      <div class="outro__intro reveal">
+        <span class="eyebrow">The Collection · No. 01</span>
+        <h2 class="outro__head display">Some things are made<br>to disappear into the dark.<br><em>This one was made to own it.</em></h2>
+      </div>
+
+      <div class="gallery">
+        <figure class="gallery__item reveal" data-span="wide">
+          <img src="https://polo-by-octaboot.vercel.app/Images/5.webp" alt="The Sovereign Polo collar detail" loading="lazy">
+          <figcaption>The tipped collar · close</figcaption>
+        </figure>
+        <figure class="gallery__item reveal">
+          <img src="https://polo-by-octaboot.vercel.app/Images/4.webp" alt="Embossed crest on the chest" loading="lazy">
+          <figcaption>The embossed chest crest</figcaption>
+        </figure>
+        <figure class="gallery__item reveal">
+          <img src="https://polo-by-octaboot.vercel.app/Images/1.webp" alt="The Sovereign Polo in smoke" loading="lazy">
+          <figcaption>Studio · 0908</figcaption>
+        </figure>
+      </div>
+
+      <div class="reserve reveal" id="reserve">
+        <span class="reserve__price">£ 285</span>
+        <div class="reserve__body">
+          <h3 class="display">Reserve the Obsidian</h3>
+          <p>Each edition is numbered and released in a single drop. Reserve yours before the dark sells out.</p>
+          <div class="reserve__sizes" id="sizes">
+            <button type="button" class="size">XS</button>
+            <button type="button" class="size">S</button>
+            <button type="button" class="size is-active">M</button>
+            <button type="button" class="size">L</button>
+            <button type="button" class="size">XL</button>
+            <button type="button" class="size">XXL</button>
+          </div>
+          <button type="button" class="btn-reserve" id="btnReserve">Reserve · Edition No. <span id="editionNo">214</span></button>
+        </div>
+      </div>
+
+      <footer class="foot">
+        <div class="foot__brand display">DJZ LUXORA</div>
+        <div class="foot__cols">
+          <div><span>Maison</span><a href="#">Heritage</a><a href="#">The Atelier</a><a href="#">Editions</a></div>
+          <div><span>Care</span><a href="#">Shipping</a><a href="#">Returns</a><a href="#">Contact</a></div>
+          <div><span>Follow</span><a href="#">Instagram</a><a href="#">Journal</a><a href="#">Newsletter</a></div>
+        </div>
+        <div class="foot__base">
+          <span>© 1908–2026 Djazuli Dev. Tailored from shadow.</span>
+          <span>London · Biella · Kyoto</span>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <script src="gsap.min.js"></script>
+  <script src="ScrollTrigger.min.js"></script>
+ <script>
+  /* ============================================================
+   DJZ LUXORA — The Sovereign Polo
+   Scroll-driven frame sequence + parallax chapters (GSAP)
+   ============================================================ */
+(() => {
+  'use strict';
+
+  // ---------- config ----------
+  const FRAME_COUNT  = 388;
+  const FRAME_PATH   = (i) => `https://polo-by-octaboot.vercel.app/frames/frame_${String(i).padStart(5, '0')}.webp`;
+  const SMOOTH       = 0.10;   // frame easing toward scroll target
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- dom ----------
+  const canvas   = document.getElementById('frames');
+  const ctx      = canvas.getContext('2d', { alpha: false });
+  const loader   = document.getElementById('loader');
+  const fillEl   = document.getElementById('loaderFill');
+  const pctEl    = document.getElementById('loaderPct');
+  const hudFill  = document.getElementById('hudFill');
+  const hudChap  = document.getElementById('hudChapter');
+  const topbar   = document.getElementById('topbar');
+  const panels   = [...document.querySelectorAll('.panel')];
+
+  // pre-parse panel windows + their parallax children
+  const PANELS = panels.map((el) => ({
+    el,
+    start: parseFloat(el.dataset.start),
+    end:   parseFloat(el.dataset.end),
+    layers: [...el.children].map((c) => ({
+      node: c,
+      depth: parseFloat(c.dataset.depth || 0),
+    })),
+  }));
+
+  // ---------- image preload ----------
+  const images = new Array(FRAME_COUNT);
+  let loaded = 0;
+
+  function setLoad(p) {
+    fillEl.style.width = (p * 100).toFixed(1) + '%';
+    pctEl.textContent  = Math.round(p * 100);
+  }
+
+  function preload() {
+    return new Promise((resolve) => {
+      let started = false;
+      const done = () => {
+        loaded++;
+        setLoad(loaded / FRAME_COUNT);
+        // reveal as soon as the first frame is ready so paint isn't blank
+        if (!started && images[1] && images[1].complete) {
+          started = true;
+          drawFrame(1);
+        }
+        if (loaded >= FRAME_COUNT) resolve();
+      };
+      for (let i = 1; i <= FRAME_COUNT; i++) {
+        const img = new Image();
+        img.onload = done;
+        img.onerror = done; // keep going even if one frame fails
+        img.src = FRAME_PATH(i);
+        images[i] = img;
+      }
+    });
+  }
+
+  // ---------- canvas sizing (cover-fit, dpr aware) ----------
+  let cw = 0, ch = 0, dpr = 1;
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cw = canvas.clientWidth;
+    ch = canvas.clientHeight;
+    canvas.width  = Math.round(cw * dpr);
+    canvas.height = Math.round(ch * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    drawFrame(lastDrawn || 1, true);
+  }
+
+  let lastDrawn = 0;
+  function drawFrame(index, force) {
+    index = Math.max(1, Math.min(FRAME_COUNT, Math.round(index)));
+    if (index === lastDrawn && !force) return;
+    const img = images[index];
+    if (!img || !img.complete || !img.naturalWidth) return;
+    lastDrawn = index;
+
+    const iw = img.naturalWidth, ih = img.naturalHeight;
+    const scale = Math.max(cw / iw, ch / ih);
+    const dw = iw * scale, dh = ih * scale;
+    const dx = (cw - dw) / 2, dy = (ch - dh) / 2;
+
+    ctx.fillStyle = '#000';
+    ctx.fillRect(0, 0, cw, ch);
+    ctx.drawImage(img, dx, dy, dw, dh);
+  }
+
+  // ---------- math helpers ----------
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const smoothstep = (e0, e1, x) => {
+    x = clamp((x - e0) / (e1 - e0), 0, 1);
+    return x * x * (3 - 2 * x);
+  };
+
+  // window opacity: fades in over `f`, holds, fades out over `f`.
+  // panels anchored at the very top (a<=0) skip the enter-fade so they
+  // are fully visible at scroll progress 0 (the hero).
+  function winAlpha(p, a, b, f) {
+    const enter = a <= 0 ? 1 : smoothstep(a, a + f, p);
+    return enter * (1 - smoothstep(b - f, b, p));
+  }
+
+  // ---------- parallax chapters ----------
+  function updatePanels(p) {
+    for (const P of PANELS) {
+      const span = P.end - P.start;
+      const fade = Math.min(0.05, span * 0.42);
+      const alpha = winAlpha(p, P.start, P.end, fade);
+
+      if (alpha <= 0.001) {
+        if (P.el.style.opacity !== '0') {
+          P.el.style.opacity = '0';
+          P.el.style.visibility = 'hidden';
+        }
+        continue;
+      }
+      P.el.style.visibility = 'visible';
+      P.el.style.opacity = alpha.toFixed(3);
+
+      // local progress through the panel window (0 enter → 1 exit)
+      const local = clamp((p - P.start) / span, 0, 1);
+      const centered = local - 0.5;            // -0.5 .. 0.5
+
+      for (const L of P.layers) {
+        // layered parallax: each child travels at its own depth
+        const y = -L.depth * centered;
+        L.node.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`;
+      }
+    }
+  }
+
+  // ---------- chapter counter ----------
+  const CHAPTER_MARKS = [0.085, 0.255, 0.455, 0.640, 0.795, 1.01];
+  function chapterFor(p) {
+    let c = 0;
+    for (let i = 0; i < CHAPTER_MARKS.length; i++) {
+      if (p >= CHAPTER_MARKS[i]) c = i + 1;
+    }
+    return Math.min(c, 5);
+  }
+
+  // ---------- scroll → progress → render ----------
+  let targetP = 0;      // where the scroll wants us
+  let currentP = 0;     // eased value actually rendered
+  let rafId = null;
+
+  function tick() {
+    currentP += (targetP - currentP) * (reduceMotion ? 1 : SMOOTH);
+    if (Math.abs(targetP - currentP) < 0.00015) currentP = targetP;
+
+    const frame = 1 + currentP * (FRAME_COUNT - 1);
+    drawFrame(frame);
+    updatePanels(currentP);
+
+    hudFill.style.width = (currentP * 100).toFixed(1) + '%';
+    hudChap.textContent = String(chapterFor(currentP)).padStart(2, '0');
+
+    if (Math.abs(targetP - currentP) > 0.00015) {
+      rafId = requestAnimationFrame(tick);
+    } else {
+      rafId = null;
+    }
+  }
+  function requestTick() {
+    if (rafId == null) rafId = requestAnimationFrame(tick);
+  }
+
+  // ---------- init ----------
+  let booted = false;
+  function init() {
+    if (booted) return;
+    booted = true;
+    gsap.registerPlugin(ScrollTrigger);
+    resize();
+
+    ScrollTrigger.create({
+      trigger: '#sequence',
+      start: 'top top',
+      end: 'bottom bottom',
+      onUpdate: (self) => { targetP = self.progress; requestTick(); },
+      onRefresh: (self) => { targetP = self.progress; requestTick(); },
+    });
+
+    // outro reveal-on-scroll
+    document.querySelectorAll('.reveal').forEach((el) => {
+      ScrollTrigger.create({
+        trigger: el,
+        start: 'top 82%',
+        onEnter: () => el.classList.add('is-in'),
+      });
+    });
+
+    window.addEventListener('resize', () => { resize(); ScrollTrigger.refresh(); });
+
+    // first paint
+    targetP = 0; currentP = 0;
+    drawFrame(1, true);
+    updatePanels(0);
+    requestAnimationFrame(() => topbar.classList.add('is-in'));
+  }
+
+  // ---------- size picker + reserve interactions ----------
+  function wireUI() {
+    const sizes = document.getElementById('sizes');
+    if (sizes) {
+      sizes.addEventListener('click', (e) => {
+        const b = e.target.closest('.size');
+        if (!b) return;
+        sizes.querySelectorAll('.size').forEach((s) => s.classList.remove('is-active'));
+        b.classList.add('is-active');
+      });
+    }
+    const btn = document.getElementById('btnReserve');
+    if (btn) {
+      btn.addEventListener('click', () => {
+        if (btn.classList.contains('is-done')) return;
+        const size = document.querySelector('.size.is-active')?.textContent || 'M';
+        btn.classList.add('is-done');
+        btn.innerHTML = `Reserved · Size ${size} · No. ${document.getElementById('editionNo').textContent}`;
+      });
+    }
+  }
+
+  // ---------- boot ----------
+  wireUI();
+  setLoad(0);
+  preload().then(() => {
+    init();
+    loader.classList.add('is-done');
+    // settle layout once fonts/images are in
+    setTimeout(() => ScrollTrigger.refresh(), 350);
+  });
+
+  // safety: if loading stalls badly, still boot after 12s
+  setTimeout(() => {
+    if (!loader.classList.contains('is-done')) {
+      init();
+      loader.classList.add('is-done');
+    }
+  }, 12000);
+})();
+
+ </script>
+
+
+</body></html>
